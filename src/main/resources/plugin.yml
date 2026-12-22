@@ -1,9 +1,29 @@
-name: WeaponSMP
-version: 1.0
-main: com.pixilyfokica.weaponsmp.LifestealSword
-api-version: 1.21
-commands:
-  resetlifesteal:
-    description: Resetuje status LifeStealer maca da moze ponovo da se craftuje
-    permission: weaponsmp.admin
-    default: op
+name: Build Verse SMP Plugin
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Build with Maven
+        run: mvn -B package --file pom.xml
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: VerseSMP-Plugin
+          path: target/VerseSMP-1.0.0.jar
